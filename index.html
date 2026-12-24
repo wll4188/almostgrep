@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; connect-src 'self'; style-src 'self'; script-src 'self'; base-uri 'none'; form-action 'none'">
+<title>almostgrep · Find a line by meaning</title>
+<meta name="description" content="Look up a word or an idea in a text file. A small English embedding model runs entirely in this tab.">
+<link rel="stylesheet" href="screen.css">
+</head>
+<body>
+<header>
+  <div class="brand"><svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="7" fill="#2249ce"/><path d="M6 11C12 3 18 19 26 10M6 21C12 13 18 29 26 20" stroke="white" fill="none" stroke-width="3.4"/></svg>almostgrep</div>
+  <nav><a href="https://github.com/wll4188/almostgrep/releases/latest/download/almostgrep.html">Offline copy</a>
+  <a href="https://github.com/wll4188/almostgrep">GitHub ↗</a></nav>
+</header>
+<main>
+  <section id="finder">
+    <h1>Find a line you half remember.</h1>
+    <div class="search">
+      <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="10" cy="10" r="7"/><path d="m15 15 6 6"/></svg>
+      <input id="query" aria-label="Search this text" type="search" value="luggage" autocomplete="off" spellcheck="false" placeholder="Search this text" maxlength="300">
+      <kbd>/</kbd>
+    </div>
+    <div id="ideas">Try <button>refund</button><button>pets</button><button>supper</button><button>luggage</button></div>
+    <div class="options">
+      <div role="group" aria-label="Match mode">
+        <button id="semantic" aria-pressed="true">Meaning</button><button id="literal" aria-pressed="false">Literal</button>
+      </div>
+      <span id="count" role="status"></span>
+    </div>
+    <div id="matches" aria-label="Matching lines"></div>
+    <p id="note">Scores are cosine similarities. Even a weak match can rank first.</p>
+  </section>
+  <section class="paper" aria-label="Source text">
+    <div class="tools">
+      <span id="name">night-train.txt</span>
+      <button id="open">Open file</button><input id="file" type="file" accept=".txt,.md,.log,.csv,text/plain" hidden>
+      <button id="edit">Paste text</button>
+    </div>
+    <div id="doc" tabindex="0" aria-label="Original lines"></div>
+    <div class="tools bottom"><span id="position"></span><button id="restore">Example</button><button id="copy">Copy line</button></div>
+  </section>
+</main>
+<footer><span id="model" role="status">Loading the English model…</span><span>Search runs in this tab. Your text stays here.</span></footer>
+<dialog id="paste">
+  <h2>Paste plain text</h2>
+  <p>Each line is a search result. Use short lines for better matches.</p>
+  <textarea id="input" aria-label="New text" spellcheck="false" placeholder="Paste your notes here"></textarea>
+  <div class="tools"><span id="error" role="alert"></span><button id="cancel">Cancel</button><button id="use">Use text</button></div>
+</dialog>
+<script src="search.js"></script>
+<script src="app.js"></script>
+</body>
+</html>

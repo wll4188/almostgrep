@@ -7,7 +7,7 @@ $ node cli.js luggage example.txt | head -1
 6  Store large suitcases under the bottom bunk.
 ```
 
-[Try the example](https://wll4188.github.io/almostgrep/) · [Save the offline HTML](https://github.com/wll4188/almostgrep/releases/latest/download/almostgrep.html) (10.6 MB)
+[Try luggage](https://wll4188.github.io/almostgrep/#luggage) · [Find the refund policy](https://wll4188.github.io/almostgrep/#refund) · [Download the offline HTML](https://github.com/wll4188/almostgrep/releases/latest/download/almostgrep.html) (10.6 MB) · [中文说明](README.zh-CN.md)
 
 [![The luggage search jumps to the line about suitcases](preview.png)](https://wll4188.github.io/almostgrep/)
 

@@ -1,6 +1,23 @@
 'use strict';
 const $ = id => document.getElementById(id);
 const query = $('query');
+// Links identify a built-in example only. Never copy a document, query,
+// local path or the URL from the address bar into a share link.
+const demos = ['luggage', 'refund', 'pets', 'supper'];
+function publicDemo() {
+  return !$('ideas').hidden && demos.includes(query.value) ? query.value : null;
+}
+$('shareDemo').onclick = async () => {
+  const demo = publicDemo();
+  if (!demo) return;
+  const link = 'https://wll4188.github.io/almostgrep/#' + demo;
+  try {
+    await navigator.clipboard.writeText(link);
+    $('shareDemo').textContent = 'Link copied';
+  } catch {
+    window.prompt('Copy this example link', link);
+  }
+};
 let model, sample, documentIndex, active, literal = false, timer;
 let hits = [];
 
@@ -59,6 +76,9 @@ function refresh() {
   $('note').hidden = literal;
   $('literal').setAttribute('aria-pressed', literal);
   $('semantic').setAttribute('aria-pressed', !literal);
+  $('sampleTip').hidden = !publicDemo() || !!$('include').value || !!$('exclude').value || !!$('minimum').value;
+  $('shareDemo').textContent = 'Copy example link';
+  $('comparison').textContent = literal ? 'Switch to Meaning to find the line.' : 'Literal search finds no matches.';
   let results;
   try {
     $('save').hidden = true;
@@ -191,13 +211,24 @@ $('copy').onclick = async () => {
 
 const controls = [...document.querySelectorAll('button, input')];
 controls.forEach(control => { control.disabled = true; });
-readFiles().then(([buffer, text]) => {
-  model = AlmostGrep.load(buffer);
-  sample = text.trimEnd();
-  $('model').textContent = 'Potion 8M · English · 7.9 MB';
-  $('model').classList.add('ready');
-  controls.forEach(control => { control.disabled = false; });
-  show(sample, 'night-train.txt');
-}).catch(() => {
-  $('model').textContent = 'Could not load the model. Try the offline copy.';
-});
+async function start() {
+  $('loadFailure').hidden = true;
+  $('model').textContent = 'Loading the English model…';
+  try {
+    const [buffer, text] = await readFiles();
+    model = AlmostGrep.load(buffer);
+    sample = text.trimEnd();
+    $('model').textContent = 'Potion 8M · English · 7.9 MB';
+    $('model').classList.add('ready');
+    controls.forEach(control => { control.disabled = false; });
+    const key = location.hash.slice(1);
+    query.value = demos.includes(key) ? key : 'luggage';
+    show(sample, 'night-train.txt');
+  } catch {
+    $('model').textContent = 'Could not load the English model.';
+    $('loadFailure').hidden = false;
+    $('retry').disabled = false;
+  }
+}
+$('retry').onclick = start;
+start();

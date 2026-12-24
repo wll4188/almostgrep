@@ -7,6 +7,17 @@
 <title>almostgrep · Find a line by meaning</title>
 <meta name="description" content="Look up a word or an idea in a text file. A small English embedding model runs entirely in this tab.">
 <link rel="stylesheet" href="screen.css">
+<meta name="referrer" content="no-referrer">
+<link rel="canonical" href="https://wll4188.github.io/almostgrep/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://wll4188.github.io/almostgrep/">
+<meta property="og:title" content="almostgrep · Find the line you half remember">
+<meta property="og:description" content="Search for refund. The word never appears, but the first match is the cancellation policy. Try it in a local English text search.">
+<meta property="og:image" content="https://wll4188.github.io/almostgrep/share.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Where’s the refund policy? If you cancel by noon, we return the full fare to your card.">
+<meta name="twitter:card" content="summary_large_image">
 </head>
 <body>
 <header>
@@ -23,6 +34,9 @@
       <kbd>/</kbd>
     </div>
     <div id="ideas">Try <button>refund</button><button>pets</button><button>supper</button><button>luggage</button></div>
+    <div id="sampleTip" hidden>
+      <span id="comparison"></span><button id="shareDemo">Copy example link</button>
+    </div>
     <div class="options">
       <div role="group" aria-label="Match mode">
         <button id="semantic" aria-pressed="true">Meaning</button><button id="literal" aria-pressed="false">Literal</button>
@@ -55,6 +69,7 @@
   </section>
 </main>
 <footer><span id="model" role="status">Loading the English model…</span><span>Search runs in this tab. Your text stays here.</span></footer>
+<p id="loadFailure" hidden><button id="retry">Try again</button> or <a href="https://github.com/wll4188/almostgrep/releases/latest/download/almostgrep.html">download the offline file (10.6 MB)</a>.</p>
 <dialog id="paste">
   <h2>Paste plain text</h2>
   <p>Each line is a search result. Use short lines for better matches.</p>

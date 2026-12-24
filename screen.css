@@ -64,3 +64,12 @@ textarea { width:100%;height:40vh;resize:vertical;border:1px solid var(--rule);p
   footer {gap:6px}
 }
 @media(max-width:380px){nav a:first-child{display:none}}
+
+#filters {padding:10px 0;font-size:14px;border-bottom:1px solid var(--rule)}
+summary {cursor:pointer}
+.filter-grid {display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:12px 0}
+.filter-grid input,.filter-grid select {display:block;background:white;border:1px solid var(--rule);padding:6px;font:inherit;width:100%;border-radius:4px}
+.filter-grid input:focus {outline:2px solid var(--blue)}
+#unique {width:auto;accent-color:var(--blue)}
+#resetFilters,#save {color:var(--blue);font-size:14px;margin:9px}
+#matches {max-height:420px;overflow:auto}

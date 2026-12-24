@@ -15,6 +15,8 @@ $ node cli.js luggage example.txt | head -1
 
 Open a UTF-8 file or paste text. Use `/` to focus the query. Click a result to read the surrounding lines. Switch to **Literal** when you remember the spelling.
 
+Use **Refine results** to require a phrase, skip noisy lines, hide duplicates or set a score floor. With the query focused, press ↑ or ↓ to browse results. **Save matches** exports the current list as JSON, including matched text.
+
 The hosted page downloads a model and an example from the same site. It processes the file and query in memory. The standalone HTML includes both assets and works with the network off.
 
 ## In a terminal
@@ -25,8 +27,13 @@ Clone the repo and use Node 18 or later. No install step.
 node cli.js "money back" example.txt
 node cli.js --json pets example.txt
 node cli.js --literal coffee example.txt
+node cli.js -C 2 --limit 1 luggage example.txt
+node cli.js --min-score 0.3 --exclude "office" refund example.txt
+node cli.js --json --unique --include "train" travel notes.txt journal.txt
 git log -100 --format=%s | node cli.js "bug fix" -
 ```
+
+Give multiple files to rank their lines together. Ties follow file order. `--unique` keeps the first occurrence after trimming and lowercasing. `--include` and `--exclude` are case-insensitive substrings. Use `-C N` for surrounding lines, including blank ones. Literal mode skips loading the model in the terminal.
 
 Results include the original line number. JSON adds a score. The CLI returns 0 for results, 1 for none and 2 for errors.
 

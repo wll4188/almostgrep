@@ -29,7 +29,19 @@
       </div>
       <span id="count" role="status"></span>
     </div>
+    <details id="filters">
+      <summary>Refine results</summary>
+      <div class="filter-grid">
+        <label>Must contain<input type="search" id="include" spellcheck="false"></label>
+        <label>Skip lines with<input type="search" id="exclude" spellcheck="false"></label>
+        <label>Minimum score<input type="number" id="minimum" min="-1" max="1" step="any" placeholder="Any"></label>
+        <label>Show up to<select id="limit"><option>5</option><option>10</option><option>25</option><option>100</option></select></label>
+      </div>
+      <label><input type="checkbox" id="unique"> Hide repeated lines</label>
+      <button id="resetFilters">Reset filters</button>
+    </details>
     <div id="matches" aria-label="Matching lines"></div>
+    <button id="save" hidden>Save matches as JSON ↓</button>
     <p id="note">Scores are cosine similarities. Even a weak match can rank first.</p>
   </section>
   <section class="paper" aria-label="Source text">

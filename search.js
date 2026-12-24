@@ -62,15 +62,20 @@ const AlmostGrep = (() => {
     const records = [];
     for (const [i, original] of lines.entries()) {
       const line = original.trim();
-      if (line) records.push({line: i + 1, text: line, vector: model.embed(line)});
+      if (line) records.push({line: i + 1, text: line, vector: model ? model.embed(line) : null});
     }
-    function search(query, limit = 5, literal = false) {
+    function search(query, limit = 5, literal = false, filters = {}) {
+      const include = (filters.include || '').toLowerCase();
+      const exclude = (filters.exclude || '').toLowerCase();
+      const unique = filters.unique ? new Set() : null;
       const lower = query.trim().toLowerCase();
       if (!lower) return [];
       const target = literal ? null : model.embed(lower);
       if (!literal && !target) throw new Error('Try English words or switch to Literal.');
       const matches = [];
       for (const {line, text, vector} of records) {
+        const key = text.toLowerCase();
+        if (include && !key.includes(include) || exclude && key.includes(exclude)) continue;
         let score = 0;
         if (literal) {
           if (!text.toLowerCase().includes(lower)) continue;
@@ -80,11 +85,18 @@ const AlmostGrep = (() => {
           for (let i = 0; i < dims; i++) score += vector[i] * target[i];
           score = Math.max(-1, Math.min(1, score));
         }
+        if (score < (filters.minimum ?? -1) || unique?.has(key)) continue;
+        unique?.add(key);
         matches.push({line, text, score});
       }
       return matches.sort((a, b) => b.score - a.score || a.line - b.line).slice(0, limit);
     }
-    return {lines, search};
+    // Keep the original spacing and empty lines in the surrounding passage.
+    function context(line, radius) {
+      return {before: lines.slice(Math.max(0, line - radius - 1), line - 1),
+              after: lines.slice(line, line + radius)};
+    }
+    return {lines, search, context};
   }
   return {load, index};
 })();

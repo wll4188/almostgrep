@@ -2,6 +2,7 @@
 const $ = id => document.getElementById(id);
 const query = $('query');
 let model, sample, documentIndex, active, literal = false, timer;
+let hits = [];
 
 async function readFiles() {
   // The downloadable HTML includes the model and example so file:// works
@@ -60,7 +61,15 @@ function refresh() {
   $('semantic').setAttribute('aria-pressed', !literal);
   let results;
   try {
-    results = documentIndex.search(query.value, 5, literal);
+    $('save').hidden = true;
+    $('minimum').disabled = literal;
+    if (!literal && !$('minimum').validity.valid) throw Error('Use a score from -1 to 1.');
+    const minimum = literal || !$('minimum').value ? -1 : Number($('minimum').value);
+    results = documentIndex.search(query.value, Number($('limit').value), literal, {
+      minimum, include:$('include').value, exclude:$('exclude').value, unique:$('unique').checked
+    });
+    hits = results;
+    $('save').hidden = !hits.length;
   } catch (error) {
     $('count').textContent = error.message;
     return;
@@ -79,6 +88,34 @@ function refresh() {
   if (results.length) select(results[0].line, $('matches').firstChild);
 }
 
+function clearFilters() {
+  for (const id of ['include','exclude','minimum']) $(id).value = '';
+  $('unique').checked = false;
+  $('limit').value = '5';
+}
+$('filters').oninput = refresh;
+$('resetFilters').onclick = () => {clearFilters(); refresh();};
+$('save').onclick = () => {
+  refresh();
+  if ($('save').hidden) return;
+  const link = document.createElement('a');
+  const blob = new Blob([JSON.stringify(hits,null,2)],{type:'application/json'});
+  link.href = URL.createObjectURL(blob);
+  link.download = 'matches.json';
+  link.click();
+  setTimeout(() => URL.revokeObjectURL(link.href),30000);
+};
+// Keyboard navigation leaves focus in the query for quick corrections.
+query.onkeydown = event => {
+  if (!['ArrowDown','ArrowUp'].includes(event.key)) return;
+  event.preventDefault();
+  if (timer) { clearTimeout(timer); timer = null; refresh(); }
+  if ($('save').hidden) return;
+  const current = hits.findIndex(h => h.line === Number(active?.dataset.line));
+  const i = (current + (event.key === 'ArrowDown' ? 1 : -1) + hits.length) % hits.length;
+  select(hits[i].line, $('matches').children[i]);
+  $('matches').children[i].scrollIntoView({block:'nearest'});
+};
 function setQuery(text) {
   query.value = text;
   literal = false;
@@ -91,7 +128,7 @@ $('semantic').onclick = () => { literal = false; refresh(); };
 $('literal').onclick = () => { literal = true; refresh(); };
 query.oninput = () => {
   clearTimeout(timer);
-  timer = setTimeout(refresh, 85);
+  timer = setTimeout(() => {timer = null; refresh();}, 85);
 };
 document.addEventListener('keydown', event => {
   if (event.key === '/' && !$('paste').open && document.activeElement !== query) {
@@ -101,6 +138,8 @@ document.addEventListener('keydown', event => {
   }
 });
 $('restore').onclick = () => {
+  clearFilters();
+  $('filters').open = false;
   setQuery('luggage');
   show(sample, 'night-train.txt');
 };

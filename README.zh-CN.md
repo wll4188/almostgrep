@@ -8,6 +8,8 @@
 
 换个词试试。搜 [pets](https://wll4188.github.io/almostgrep/#pets) 会找到牵狗绳的规定，搜 [luggage](https://wll4188.github.io/almostgrep/#luggage) 会找到放行李箱的位置。
 
+[同一份文件里，为什么「洗手池」的分数比「插座」高？](notes.md#车上有插座有淋浴吗) 这四次搜索里有两次容易把人带偏。
+
 ## 用自己的文本
 
 点 **Open file** 打开 UTF-8 文本，也可以用 **Paste text** 粘贴。文档按行搜索，适合英文短句、笔记和字幕。用方向键上下切换结果。想过滤不太相关的行，展开 **Refine results**。

@@ -39,6 +39,8 @@ Results include the original line number. JSON adds a score. The CLI returns 0 f
 
 ## Where it misses
 
+[The train has power sockets. Does it have showers?](notes.md) A useful line scores 0.230. A misleading one scores 0.295. Try both queries in the same file.
+
 Each nonblank line gets a vector. The top five are ranked by cosine similarity to the query. A score of 0.44 does **not** mean a 44% chance of being right. Search for `passport` in the example and you'll still get results, though the notes say nothing about passports.
 
 This is a small English model. It loses word order and can easily miss negation. Short lines work best. The limit is 20,000 lines or 2 million UTF-16 code units. Literal search accepts other languages and ignores case.
